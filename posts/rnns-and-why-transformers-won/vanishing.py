@@ -4,7 +4,7 @@ import numpy as np
 # Backprop multiplies by W_h^T (times tanh's slope) once per step, 50 times.
 rng = np.random.default_rng(0)
 d = 64
-Q, _ = np.linalg.qr(rng.normal(size=(d, d)))          # a rotation: every direction the same size
+Q, _ = np.linalg.qr(rng.normal(size=(d, d)))          # orthogonal: preserves every vector's length
 
 def run(radius, act, input_size=0.5):
     W = radius * Q                                     # every singular value equals `radius`

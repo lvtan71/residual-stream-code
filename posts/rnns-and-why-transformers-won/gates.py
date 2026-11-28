@@ -1,7 +1,7 @@
 import torch
 
-# How much does the input at step 0 affect the state at step T? The size of
-# d h_T / d x_0 for untrained cells of the same width, at initialization.
+# How much does each input x_t affect the last state h_T? The size of the
+# gradient of sum(h_T) with respect to x_t, for untrained cells of the same width.
 # The gates' biases decide how much a cell "starts out remembering": the
 # LSTM's forget gate (PyTorch order: input, forget, cell, output) and the
 # GRU's update gate (order: reset, update, new) keep the old state when near 1.

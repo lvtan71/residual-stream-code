@@ -19,7 +19,7 @@ for t, h in enumerate(hs[1:], 1):
     print(f"h_{t} = {np.round(h, 4)}")
 print(f"prediction y = h_3 . w_out = {y:.4f}")
 
-# Backprop through time: run "Backpropagation, by Hand"'s rules backward through the 3 steps.
+# Backprop through time: the rules of "Backpropagation, by Hand", run backward through the 3 steps.
 # The same W_h was used at every step, so its gradient is the sum over steps.
 dW_h, dh = np.zeros_like(W_h), w_out.copy()          # dy/dh_3
 for t in range(3, 0, -1):

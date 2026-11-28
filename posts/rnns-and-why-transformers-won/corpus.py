@@ -3,7 +3,7 @@ import os
 import re
 
 # The blog's own English posts, as plain text: frontmatter, imports and
-# component tags removed; prose, math and code kept. Two whole posts are held
+# self-closing component tags removed; prose, math and code kept. Two whole posts are held
 # out for validation, so the model is scored on text it has never seen.
 # Run once to freeze a snapshot (2026-09-30), so later posts don't change it.
 POSTS = "content/posts"

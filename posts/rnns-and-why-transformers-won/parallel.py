@@ -23,7 +23,7 @@ def timed(fn, trials=10):
 
 with torch.no_grad():
     t_rnn, t_att = timed(lambda: gru(x)), timed(lambda: attention(x))
-flops_rnn = T * 3 * 2 * 2 * d * d                           # 3 gates, input and hidden matmuls
+flops_rnn = T * 3 * 2 * 2 * d * d                           # 2 gates + candidate: 3 input and 3 hidden matmuls
 flops_att = 3 * 2 * T * d * d + 2 * 2 * T * T * d           # projections, then scores and weighted sum
 print(f"GRU:       {T} sequential steps, {flops_rnn / 1e9:.2f} GFLOPs, {t_rnn * 1e3:6.1f} ms")
 print(f"attention: 1 parallel pass,      {flops_att / 1e9:.2f} GFLOPs, {t_att * 1e3:6.1f} ms")

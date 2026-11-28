@@ -2,9 +2,9 @@ import math
 from collections import Counter, defaultdict
 
 # Interpolated Kneser-Ney smoothing (Chen and Goodman, 1998), with a fixed
-# discount of 0.75. Instead of spreading unseen probability evenly, it backs
-# off to a shorter context, and the shortest level counts how many different
-# contexts a character follows, not how often it occurs.
+# discount of 0.75. Instead of spreading unseen probability evenly, it mixes
+# in the estimates of shorter contexts, and every order below the highest counts
+# how many different contexts a character follows, not how often it occurs.
 train, val = open("blog_train.txt").read(), open("blog_val.txt").read()
 chars = sorted(set(train))
 V, D = len(chars) + 1, 0.75                                # + one "unseen" character
