@@ -7,7 +7,7 @@ import torch.nn.functional as F
 # each conditioned on the tokens before it (a table of logits per prefix,
 # 1 + 8 + 64 = 73 rows). The reward, given only at the end, counts positions
 # matching a hidden target, plus 10 (rewards are rarely centered at zero).
-# Learners, all with the same samples per update (a batch of 16 sequences):
+# Learners, on the same seeds, each sampling its own 16 sequences per update:
 #   REINFORCE:            grad = mean of R * grad log pi(sequence);
 #   the same, with the +10 removed (rewards 0 to 3), the counterfactual;
 #   REINFORCE + baseline: (R - mean R of the batch) instead of R;
