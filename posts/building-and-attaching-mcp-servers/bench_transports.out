@@ -1,0 +1,5 @@
+stdio cold spawn + 1 tools/call                median=267.79 ms  p95=287.12 ms  (n=15)
+stdio warm persistent tools/call               median=  0.61 ms  p95=  0.66 ms  (n=200)
+Streamable HTTP localhost (no auth)            median=  0.74 ms  p95=  0.81 ms  (n=200)
+Streamable HTTP localhost + OAuth/RFC8707      median=  0.76 ms  p95=  0.84 ms  (n=200)
+Streamable HTTP + OAuth + MRTR elicitation     median=  1.53 ms  p95=  1.64 ms  (n=200)

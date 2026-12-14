@@ -1,0 +1,21 @@
+1a. MRTR round 1 -> resultType=input_required inputRequests=['deploy_confirm'] sealed_requestState_len=378
+1b. tampered requestState -> code=-32602 message='Invalid or expired requestState'
+1c. cross-user replay (bob using alice state) -> code=-32602 message='Invalid or expired requestState'
+1d. MRTR round 2 (id=4) -> resultType=complete content={
+  "status": "deployed",
+  "service": "billing-api",
+  "environment": "staging",
+  "replicas": 2
+}
+2. SDK form decline -> {
+  "status": "decline",
+  "service": "billing-api"
+}
+3a. phishing attempt (bob on alice URL) -> status=403 body={"error":"subject_mismatch","detail":"Browser user does not match MCP caller"}
+3b. out-of-band connect (alice) -> status=200 body={"status":"linked","provider":"acme-cloud"}
+3c. URL-mode retry result -> {
+  "provider": "acme-cloud",
+  "subject": "user:alice",
+  "quota_remaining": 4200,
+  "secret_in_mcp": false
+} (mcp_frames_inspected=8, secret_in_mcp_frames=False)

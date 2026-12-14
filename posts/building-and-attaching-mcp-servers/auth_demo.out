@@ -1,0 +1,5 @@
+1. unauthenticated -> status=401 www-authenticate=Bearer error="invalid_token", error_description="Authentication required", resource_metadata="http://127.0.0.1:<port>/.well-known/oauth-protected-resource/mcp"
+2. RFC 9728 metadata -> status=200 body={"resource": "http://127.0.0.1:<port>/mcp", "authorization_servers": ["https://auth.example.com"], "scopes_supported": ["notes:read"], "bearer_methods_supported": ["header"]}
+3. wrong RFC 8707 resource -> status=401 body={"error": "invalid_token", "error_description": "Authentication required"}
+4. missing scope -> status=403 www-authenticate=Bearer error="insufficient_scope", error_description="Required scope: notes:read", resource_metadata="http://127.0.0.1:<port>/.well-known/oauth-protected-resource/mcp"
+5. valid OAuth token -> {"subject": "user:alice", "client_id": "https://client.example/oauth/metadata.json", "scopes": ["notes:read"], "resource": "http://127.0.0.1:<port>/mcp"}

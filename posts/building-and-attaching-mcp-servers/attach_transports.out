@@ -1,0 +1,15 @@
+stdio protocol=2026-07-28 add_note -> {
+  "id": "n3",
+  "title": "Stdio check",
+  "body": "Sent via env key."
+}
+http valid POST -> status=200 content-type=application/json
+http valid body -> {"result": [{"id": "n1", "title": "Deploy checklist", "body": "Run migrations before traffic shift."}]}
+http header mismatch -> status=400 error=-32020
+http bad Origin -> status=403
+http SDK protocol=2026-07-28 tools=['list_notes', 'add_note']
+http SDK list_notes -> {
+  "id": "n2",
+  "title": "Incident 42",
+  "body": "Rotated API keys after staging leak."
+}

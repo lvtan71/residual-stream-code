@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "team-notes-local": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--with", "mcp==2.3.0", "python3", "notes_server.py"],
+      "env": {
+        "NOTES_API_KEY": "${NOTES_API_KEY}"
+      }
+    },
+    "team-notes-remote": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp"
+    }
+  }
+}
