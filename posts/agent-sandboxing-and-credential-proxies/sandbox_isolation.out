@@ -1,0 +1,10 @@
+[unsandboxed]
+outside_read=PASS
+direct_tcp=PASS
+workspace_write=PASS
+proxy_tcp=PASS
+[seatbelt]
+outside_read=BLOCKED (PermissionError)
+direct_tcp=BLOCKED (PermissionError)
+workspace_write=PASS
+proxy_tcp=PASS

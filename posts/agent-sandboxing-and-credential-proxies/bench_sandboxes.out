@@ -1,0 +1,6 @@
+Apple M4 | macOS 26.7.3 | Python 3.15.2
+warmup_per_variant=10
+plain subprocess: n=100 median_ms=1.326 p95_ms=1.449
+Seatbelt subprocess: n=100 median_ms=5.648 p95_ms=5.970
+direct HTTP: n=200 median_ms=0.152 p95_ms=0.193
+credential-proxy HTTP: n=200 median_ms=0.304 p95_ms=0.382
