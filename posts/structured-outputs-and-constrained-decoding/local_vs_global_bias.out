@@ -1,0 +1,12 @@
+merged allowed valid mass 3/5
+text   raw   local   global
+A",   6/25  3/5     2/5
+B",   9/25  2/5     3/5
+KL(global || local) = 0.081093 nats
+KL(local || global) = 0.081093 nats
+merged blocked valid mass 1/2
+text   raw   local   global
+A",   1/20  1/2     1/10
+B",   9/20  1/2     9/10
+KL(global || local) = 0.368064 nats
+KL(local || global) = 0.510826 nats

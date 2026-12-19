@@ -1,0 +1,13 @@
+ordinary=100,256 special=5 ID slots=100,277
+100,277 slots -> 3,134 uint32 -> 12,536 bytes = 12.536 kB
+128,000 slots -> 4,000 uint32 -> 16,000 bytes = 16 kB
+quote + delimiter or JSON whitespace: 843
+['{"', 'topic', '":', ' "', 'dec', 'oding', '",', ' "', 'score', '":', ' ', '0', '.', '94', '}']
+b'{"' True
+b'": "' False
+b'", "' False
+b'"}' True
+b'true,' False
+allowed: [b'"', b'",']
+scan: 3475.625 us
+lookup: 0.017 us

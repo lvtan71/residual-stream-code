@@ -1,0 +1,8 @@
+flat: setup 0.121 ms, mask 10.43 us/token (15 tokens)
+allowed: 7 1 13 425 8 1 13 425 1 13 1424 1424 427 1110 1536
+recursive: setup 0.158 ms, mask 7.68 us/token (39 tokens)
+allowed: 7 1 13 425 8 1 13 425 1 13 1424 1424 438 1110 1547 425 1 15 442 1 13 425 8 1 13 425 1 13 1424 1424 438 1110 1547 425 1 15 442 466 449
+enum: setup 1.177 ms, mask 11.11 us/token (15 tokens)
+allowed: 7 1 13 425 11 1 13 425 1 13 1424 1424 427 1110 1536
+flat start, one_at_a_time: 16607.63 us
+flat start, compute_bitmask: 2.44 us
