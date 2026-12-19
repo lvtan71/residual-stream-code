@@ -1,0 +1,29 @@
+16 GPUs, batch 256 trajectories, 16 slots per rollout GPU, train 15 s on 16 GPUs (x16/n on n), reshard 5 s, weight load 2 s
+300 training steps per run, first 50 discarded, seeds [0, 1, 2, 3, 4]
+
+[single-turn, light tail] episode latency p50 12.0 s, p99 19.1 s, p99/p50 1.59, median batch max 20.8 s
+system                         traj/hour   gen%  train%  sync%  idle%  stale mean  max
+sync colocated 16          22,383 ±   33   29.7    36.4   12.1   21.7        0.00    0
+async 12+4, eta=0          10,094 ±   18   13.4    16.4    2.2   68.0        0.00    0
+async 12+4, eta=1          14,865 ±    0   19.8    24.2    3.2   52.8        1.00    1
+async 12+4, eta=4          14,865 ±    0   19.8    24.2    3.2   52.8        4.00    4
+async 8+8, eta=1           26,756 ±   84   35.6    43.5    5.8   15.1        1.00    2
+async 8+8, eta=4           28,800 ±    0   38.3    46.9    6.3    8.6        4.00    4
+
+[multi-turn, moderate tail] episode latency p50 9.6 s, p99 50.8 s, p99/p50 5.30, median batch max 57.5 s
+system                         traj/hour   gen%  train%  sync%  idle%  stale mean  max
+sync colocated 16          11,800 ±   65   17.0    19.2    6.4   57.4        0.00    0
+async 12+4, eta=0           7,592 ±   20   11.0    12.4    1.6   75.0        0.00    0
+async 12+4, eta=1          14,720 ±   13   21.2    24.0    3.2   51.6        1.00    2
+async 12+4, eta=4          14,865 ±    0   21.5    24.2    3.2   51.1        4.00    4
+async 8+8, eta=1           25,379 ±   16   36.6    41.3    5.5   16.6        1.00    4
+async 8+8, eta=4           28,800 ±    0   41.6    46.9    6.3    5.3        4.00    5
+
+[multi-turn, heavy tail] episode latency p50 9.7 s, p99 113.2 s, p99/p50 11.63, median batch max 149.7 s
+system                         traj/hour   gen%  train%  sync%  idle%  stale mean  max
+sync colocated 16           5,269 ±   74   10.1     8.6    2.9   78.4        0.00    0
+async 12+4, eta=0           4,230 ±   47    8.1     6.9    0.9   84.1        0.00    0
+async 12+4, eta=1          14,181 ±    6   27.3    23.1    3.1   46.6        1.00    7
+async 12+4, eta=4          14,865 ±    0   28.6    24.2    3.2   44.0        4.00    7
+async 8+8, eta=1           22,380 ±   69   43.0    36.4    4.9   15.7        1.00   11
+async 8+8, eta=4           24,615 ±  138   47.3    40.1    5.3    7.3        1.35   12
