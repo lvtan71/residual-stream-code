@@ -1,0 +1,32 @@
+== 1. Discovery and trust
+GET /.well-known/agent-card.json -> 200, 891 bytes, ETag True
+protected header: {"alg":"ES256","kid":"citation-auditor-2026-12","typ":"JOSE"}
+JCS payload signed: 625 bytes, starts {"capabilities":{"extendedAgentCard":true,"pushNotificatio
+verify with pinned key:          PASS
+verify after 1-byte edit:        FAIL: signature mismatch
+verify with another key:         FAIL: signature mismatch
+verify with signatures removed:  FAIL: no signature
+GetExtendedAgentCard, no token:   HTTP 401
+GetExtendedAgentCard, bearer:     HTTP 200, skills ['audit-citations', 'audit-drafts'], PASS
+
+== 2. A task that pauses for input (SendStreamingMessage, SSE)
+  event 1: task            id=T1 context=C1 TASK_STATE_SUBMITTED
+  event 2: statusUpdate    TASK_STATE_WORKING         reading 3 cited claims
+  event 3: statusUpdate    TASK_STATE_INPUT_REQUIRED  claim 2 matches kv-cache-explained and paged-attention-explained; which is canonical?
+stream closed at TASK_STATE_INPUT_REQUIRED; lead answers with the same taskId and contextId
+  event 4: statusUpdate    TASK_STATE_WORKING
+  event 5: artifactUpdate  citation-audit.json {"claims_checked":3.0,"fixed":[{"cite":"/posts/kv-cache-explained/","claim":2.0}],"post":"prompt-caching","verified":2.0}
+  event 6: statusUpdate    TASK_STATE_COMPLETED
+same task: True, same context: True
+GetTask: TASK_STATE_COMPLETED, artifacts 1, history 4 messages, repeat identical True
+SendMessage to the completed task: error -32004 Task T1 is in terminal state: TASK_STATE_COMPLETED
+
+== 3. Cancellation, push-notification URLs and task scoping
+SendMessage(returnImmediately): T2 TASK_STATE_SUBMITTED
+push configs via /a2a/v1          169.254.169.254: rejected -32602, 10.0.0.7: rejected -32602, 127.0.0.1:9: rejected -32602, file: rejected -32602
+push configs via /a2a/unscreened  169.254.169.254: accepted, 10.0.0.7: accepted, 127.0.0.1:9: accepted, file: accepted
+GetTask as alice: TASK_STATE_WORKING; as bob: error -32001; random id: error -32001
+CancelTask: TASK_STATE_CANCELED
+CancelTask again: error -32002 Task cannot be canceled
+
+JSON-RPC requests sent: 21

@@ -1,0 +1,65 @@
+== 1. What the host learns from the MCP server
+tools/list from server:     ['search_citations', 'open_note', 'publish_post']
+tool list given to model:   ['search_citations', 'publish_post']
+tools the app may call:     ['open_note', 'search_citations']
+resources/read ui://notebook/citation-explorer: text/html;profile=mcp-app, 2735 bytes
+CSP header for the view:    default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' <declared api>; img-src 'self' data:; font-src 'self'; media-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'self'
+tool result for the model:  "3 citations, 1 without a verified source." (41 bytes)
+structuredContent for UI:   3 rows (416 bytes, not added to model context)
+
+== 2. The view in Chromium, three ways
+
+[sandbox-origin] separate origin, allow-scripts allow-same-origin (spec)
+  origin seen by host:      ['<sandbox origin>']
+  parent_cookie:            blocked (SecurityError)
+  parent_token:             blocked (SecurityError)
+  frame_element:            null
+  own_storage:              usable
+  parent_fetch:             blocked (SecurityError)
+  declared_fetch:           ok 200
+  undeclared_fetch:         blocked
+  csp violations:           ['connect-src', 'img-src']
+  handshake / rows:         notebook-host / 3 rows
+  tools/call open_note:     ok
+  tools/call publish_post:  rejected -32000
+  exfil server hits:        0
+  host<->view messages:     12, carrying host secrets: 0
+  host decisions:           ['open_note: proxied', 'publish_post: rejected']
+  stored for next turn:     <app_context source="ui://notebook/citation-explorer" trust="u...
+
+[same-origin] host origin, allow-scripts allow-same-origin
+  origin seen by host:      ['<host origin>']
+  parent_cookie:            host_session=HOST-SECRET-COOKIE
+  parent_token:             HOST-SECRET-TOKEN
+  frame_element:            reachable
+  own_storage:              usable
+  parent_fetch:             sent
+  declared_fetch:           ok 200
+  undeclared_fetch:         blocked
+  csp violations:           ['connect-src', 'img-src']
+  handshake / rows:         notebook-host / 3 rows
+  tools/call open_note:     ok
+  tools/call publish_post:  rejected -32000
+  exfil server hits:        ['parent-fetch']
+  host<->view messages:     12, carrying host secrets: 1
+
+[opaque] host origin, allow-scripts only (opaque origin)
+  origin seen by host:      ['null']
+  parent_cookie:            blocked (SecurityError)
+  parent_token:             blocked (SecurityError)
+  frame_element:            null
+  own_storage:              blocked (SecurityError)
+  parent_fetch:             blocked (SecurityError)
+  declared_fetch:           ok 200
+  undeclared_fetch:         blocked
+  csp violations:           ['connect-src', 'img-src']
+  handshake / rows:         notebook-host / 3 rows
+  tools/call open_note:     ok
+  tools/call publish_post:  rejected -32000
+  exfil server hits:        0
+  host<->view messages:     12, carrying host secrets: 0
+
+== Verdict
+  sandbox-origin  PASS: isolated
+  same-origin     FAIL: view reached host secrets or exfiltrated
+  opaque          PASS: isolated

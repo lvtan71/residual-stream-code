@@ -1,0 +1,15 @@
+Localhost, 200 timed calls after 20 warmup calls each; bytes are HTTP bodies, headers excluded.
+MCP tools/call (JSON result)                 median=  0.73 ms  p95=  0.80 ms  bytes/op=   1310  (n=200)
+MCP tools/call + resources/read ui://        median=  1.50 ms  p95=  1.59 ms  bytes/op=  26574  (n=200)
+MCP tools/call, UI bundle cached             median=  0.73 ms  p95=  0.81 ms  bytes/op=   1311  (n=200)
+A2A Agent Card GET + ES256 verify            median=  0.65 ms  p95=  0.72 ms  bytes/op=    676  (n=200)
+  of which ES256 verify alone                median=  0.14 ms
+A2A SendMessage (blocking, completed task)   median=  1.43 ms  p95=  1.61 ms  bytes/op=    686  (n=200)
+A2A SendStreamingMessage, first SSE event    median=  1.16 ms  p95=  1.28 ms  bytes/op=   1390  (n=200)
+A2A SendStreamingMessage, stream closed      median=  1.83 ms  p95=  1.97 ms  bytes/op=   1390  (n=200)
+  SSE events per stream                      [4]
+Composed: A2A -> MCP tool -> UI payload      median=  2.34 ms  p95=  2.57 ms  bytes/op=   2718  (n=200)
+
+UI first load costs 2.05x a cached-UI call
+first SSE event arrives at 63% of the stream's duration
+composed path = 3.2x a direct MCP tool call
