@@ -1,0 +1,16 @@
+train 3072 test 768 clean 3.98436 zero 4.01781
+raw 437 'The nurse' 'The nurse' 'The nurse'
+raw 578 ' watch by the river' ' book by the river' ' key by the river'
+L1 L0 16.0000 active 0.01562 dead 0.54590 R2 0.93409 CE 3.97895 recovered 1.16202
+L1 327 ' On Tuesday the judge' ' On Tuesday the judge' ' On Tuesday the nurse'
+L1 918 'The' 'The' 'The'
+TopK L0 15.9805 active 0.01561 dead 0.41211 R2 0.93067 CE 3.97318 recovered 1.33444
+TopK 327 ' On Tuesday the judge' ' On Tuesday the judge' ' On Tuesday the judge'
+TopK 918 'The' 'The' 'The'
+latent 956 alpha gain KL_other
+0 0.00000 -0.00000
+0.25 1.85149 0.00787
+0.5 3.70912 0.03204
+1 7.39027 0.13364
+2 14.43918 0.53526
+4 30.35012 1.64127

@@ -1,0 +1,24 @@
+TC1 TC2 output-SAE2
+R2 0.99990
+R2 0.93463
+R2 0.99348
+clean CE 0.00019 acc 1.00000
+zero CE 1.38629 acc 0.25000
+SAE CE 0.00022 acc 1.00000
+TC CE 0.00407 acc 1.00000
+entity region relation target foil 0 0 0 0 1
+source destination contribution
+entity A5 2.25765
+A5 B18 1.01179
+A2 B18 0.50976
+A11 B18 0.31965
+relation B18 3.49341
+error1 B18 0.00025
+B18 margin 6.60351
+B10 margin 4.76093
+B14 margin 0.67888
+error2 margin -1.42522
+margin 9.63583 via_error1 -0.03000 feature_share 1.15102 error_share -0.15102
+top norm 4.78408 drop 6.65563 acc 1.00000
+random norm 4.54091 drop 1.91215 acc 1.00000
+flip 1.00000 control_KL 3.87027
